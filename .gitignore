@@ -1,0 +1,8 @@
+/.quarto/
+/docs/
+/_extensions/royfrancis/
+/fonts/google/
+*_files/
+**/*.quarto_ipynb
+.claude/
+.DS_Store

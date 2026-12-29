@@ -1,67 +1,262 @@
 ---
+title: quarto-typst-nametag
+subtitle: Create PDF nametags with Quarto and Typst
+format: html
+toc: true
+---
+
+[![](preview.webp){fig-alt="Sheet of ten nametags with two logos, names, titles, affiliations and email addresses" width="400px"}](template.pdf)
+
+## Features
+
+- Sheets of nametags as a PDF, with all content set in the YAML metadata
+- Up to five lines of text and an icon on each nametag
+- Left and right logo, and a background image
+- Any paper size and nametag size, with trim lines for cutting
+- Folded nametags that are readable from both sides
+- Any installed font or font from Google Fonts, with Lato included in the sample
+- Long text is reduced in size to fit the nametag
+- Logos, background and text color can be changed for a single nametag
+
+## Install
+
+- Requires Quarto >= 1.7.0
+- To start from the sample nametags, run in the terminal:
+
+```bash
+quarto use template royfrancis/quarto-typst-nametag
+```
+
+- To add only the extension to an existing Quarto project, run in the root of the project:
+
+```bash
+quarto add royfrancis/quarto-typst-nametag
+```
+
+Both install the extension in the `_extensions` folder. Only the first one adds the sample nametags, the images and the Lato font.
+
+## Usage
+
+`quarto use template` asks for a folder name, and names the sample file after it. Edit the metadata at the top of that file and render it:
+
+```bash
+quarto render my-nametags.qmd
+```
+
+A minimal file looks like this:
+
+```yaml
+---
+info:
+  - line1: "Olivia Sterling"
+    line2: "Quantum Physicist"
+  - line1: "Marcus Finnegan"
+    line2: "Chief Technology Officer"
+format: nbis-nametag-typst
+---
+```
+
+![](preview/preview-1.jpg){fig-alt="Two nametags with a name and a title"}
+
+The sheet is filled from left to right, and new pages are added as needed. Text below the metadata is ignored.
+
+See the [example PDF](template.pdf) and its [source](https://github.com/royfrancis/quarto-typst-nametag/blob/main/template.qmd).
+
+## Settings
+
+All settings are optional. Unknown keys in `info` and misspelled settings are reported as warnings when rendering.
+
+### Content
+
+| Setting | Content |
+|---|---|
+| `info` | List of nametags, see [Nametags](#nametags) |
+| `logo-left`, `logo-right` | Path to the logo in the top left or top right corner |
+| `bg-image` | Path to the background image, see [Backgrounds](#backgrounds) |
+| `title` | Title of the PDF document. It is not shown on the nametags |
+| `lang` | Language code of the text, for example `sv` or `en-GB`. The layout of the sheet is the same for all languages |
+
+: {tbl-colwidths="[30,70]"}
+
+### Design
+
+| Setting | Content | Default |
+|---|---|---|
+| `paper-width` | Width of the paper | `210mm` (A4) |
+| `paper-height` | Height of the paper | `297mm` (A4) |
+| `nametag-width` | Width of a nametag | `90mm` |
+| `nametag-height` | Height of a nametag | `55mm` |
+| `inset` | Distance between the content and the edges of the nametag | `0.3em` |
+| `logo-left-height`, `logo-right-height` | Height of the logo. Reduced if the logo is wider or higher than half the nametag | `5.5mm` |
+| `icon-size` | Height of the icon. Reduced if the icon is wider than the nametag | `4.5mm` |
+| `font` | Font family or a list of font families, see [Fonts](#fonts) | `"Lato"` |
+| `font-size` | Base font size. Line 1 is 1.2x and lines 3, 4 and 5 are 0.9x | `16pt` |
+| `leading` | Space between lines | `0.5em` |
+| `text-color` | Color of all text | `"#2e4053"` |
+| `text-pos-x` | Moves the text right, or left if negative | `0mm` |
+| `text-pos-y` | Moves the text down, or up if negative | `0mm` |
+| `trim-color` | Color of the dashed trim lines. Use `none` to hide them | `"#aeb6bf"` |
+| `fold` | Adds a back side to each nametag, `mirrored` or `blank`, see [Folded nametags](#folded-nametags) | `none` |
+
+: {tbl-colwidths="[28,54,18]"}
+
+- Sizes must include a unit: `mm`, `cm`, `in`, `pt` or `em`. Paper and nametag sizes cannot use `em`. Only `text-pos-x` and `text-pos-y` can be negative.
+- Colors must be quoted hexadecimal values that start with `#`, for example `"#2e4053"`.
+- The Quarto options `papersize`, `margin`, `mainfont` and `fontsize` are ignored. Use the settings above.
+- A brand file (`_brand.yml`) in the project does not change the font, the logo, or the colors of the page, text, headings and links. Add `brand: false` to also turn off other brand styles, such as those for code.
+
+## Nametags
+
+Each nametag in `info` can have these keys. All of them are optional.
+
+| Key | Content |
+|---|---|
+| `line1` to `line5` | Lines of text. Line 1 is larger and semibold |
+| `icon` | Path to an image, such as a flag. It is placed after the text on line 5, or on its own line if line 5 is missing |
+| `text-color`, `bg-image`, `logo-left`, `logo-right` | Replaces the setting of the sheet for this nametag. Use `none` to remove an image |
+
+: {tbl-colwidths="[30,70]"}
+
+```yaml
+---
 info:
   - line1: "Olivia Sterling"
     line2: "Quantum Physicist"
     line3: "Quantum Research Institute"
     line4: "o.sterling@quantumri.edu"
-    line5: "United states"
+    line5: "United States"
     icon: "assets/us.png"
   - line1: "Marcus Finnegan"
     line2: "Chief Technology Officer"
-    line3: ""
-    line4: "m.finnegan@techinnovators.com"
-  - line1: "Ariella Knöx"
-    line3: "Global Solutions Inc."
-    line4: "a.knox@globalsolutions.com"
-  - line1: "Theo Jansen"
-    line2: "Research Analyst"
-    line3: "Netherlands Technology Hub"
-    line4: "t.jansen@nth.nl"
-  - line1: "Leila Summers"
-    line2: "Environmental Scientist"
-    line3: "EcoLogic Research Foundation"
-    line4: "l.summers@ecologic.org"
-  - line1: "Jaxon Lee"
-    line2: "Data Scientist"
-    line3: "Australian Science Network"
-    line4: "j.lee@australiascience.net.au"
+    line5: "Canada"
+    icon: "assets/ca.png"
+logo-left: "assets/logo1.png"
+logo-right: "assets/logo2.png"
+format: nbis-nametag-typst
+---
+```
+
+![](preview/preview-6.jpg){fig-alt="Two nametags with logos, and a flag after the country name"}
+
+- Markdown such as `**bold**` is used, and quotes and dashes are changed to typographic characters. Math, footnotes and HTML tags such as `<b>` are printed as written.
+- Use a backslash to print a character as it is, for example `'\*'`.
+- Quote numbers that start with zero, for example `"0701234567"`.
+- Text that does not fit the nametag is reduced in size, down to half of the font size. Words that are still too long are split. Anything outside the nametag is cut off.
+- Text that is moved using `text-pos-x` or `text-pos-y` has less space and can be reduced in size.
+
+### Settings for a single nametag
+
+```yaml
+---
+info:
+  - line1: "Olivia Sterling"
+    line2: "Speaker"
+    text-color: "#d6dbdf"
+    bg-image: "assets/background/abstract-dark.jpg"
   - line1: "Marcus Finnegan"
-    line2: "Chief Technology Officer"
-    line3: ""
-    line4: "m.finnegan@techinnovators.com"
-  - line1: "Ariella Knox"
-    line3: "Global Solutions Inc."
-    line4: "a.knox@globalsolutions.com"
-  - line1: "Theo Jansen"
-    line2: "Research Analyst"
-    line3: "Netherlands Technology Hub"
-    line4: "t.jansen@nth.nl"
-  - line1: "Leila Summers"
-    line2: "Environmental Scientist"
-    line3: "EcoLogic Research Foundation"
-    line4: "l.summers@ecologic.org"
-logo-left:
-  path: "assets/logo1.png"
+    line2: "Participant"
+bg-image: "assets/background/abstract.jpg"
+trim-color: none
+format: nbis-nametag-typst
+---
+```
+
+![](preview/preview-8.jpg){fig-alt="A nametag with light text on a dark background next to a nametag with dark text on a light background"}
+
+## Images
+
+Logos, icons and backgrounds are written as a path, or as a path with alternative text for screen readers:
+
+```yaml
+logo-left: "assets/logo1.png"
 logo-right:
   path: "assets/logo2.png"
-logo-left-height: 5.5mm
-logo-right-height: 5.5mm
-font-size: 16pt
-leading: 0.5em
-paper-height: 297mm
-paper-width: 210mm
-nametag-height: 55mm
-nametag-width: 90mm
-# bg-image:
-#   path: assets/abstract.png
-trim-color: "#aeb6bf"
-text-color: "#2e4053"
-text-pos-x: 0mm
-text-pos-y: 0mm
-inset: 0.3em
-icon-size: 4.5mm
-format:
-  nametag-typst:
-    keep-typ: false
-    font-paths: fonts
+  alt: "SciLifeLab"
+```
+
+For an accessible PDF, set `pdf-standard: ua-1`, `title` and alternative text for logos and icons. Quarto 1.7 ignores `pdf-standard`, use a later version.
+
+## Backgrounds
+
+The background covers the nametag. Use an image with the same proportions as the nametag, otherwise the edges are cut off. The sample comes with several backgrounds in `assets/background`.
+
+```yaml
 ---
+info:
+  - line1: "Olivia Sterling"
+    line2: "Manager"
+  - line1: "Marcus Finnegan"
+    line2: "Manager"
+bg-image: "assets/background/flowers.jpg"
+format: nbis-nametag-typst
+---
+```
+
+![](preview/preview-4.jpg){fig-alt="Two nametags with a border of flowers"}
+
+Use a light text color on a dark background:
+
+```yaml
+---
+info:
+  - line1: "Olivia Sterling"
+    line2: "Manager"
+  - line1: "Marcus Finnegan"
+    line2: "Manager"
+bg-image: "assets/background/abstract-dark.jpg"
+text-color: "#d6dbdf"
+format: nbis-nametag-typst
+---
+```
+
+![](preview/preview-5.jpg){fig-alt="Two nametags with light text on a dark background"}
+
+## Fonts
+
+The nametags use the Lato font. To use another font, set `font` to the name of an installed font, or a font on [Google Fonts](https://fonts.google.com):
+
+```yaml
+---
+info:
+  - line1: "Olivia Sterling"
+    line2: "Quantum Physicist"
+  - line1: "Marcus Finnegan"
+    line2: "Chief Technology Officer"
+font: "Playfair Display"
+format: nbis-nametag-typst
+---
+```
+
+![](preview/preview-7.jpg){fig-alt="Two nametags with text in Playfair Display"}
+
+- Fonts installed on the system are used directly. Other fonts can be placed in the `fonts` folder next to the document.
+- A font that is not found is downloaded from Google Fonts on the first render, and saved in `fonts/google`. Names of downloaded fonts are case sensitive.
+- Lato is used if the font cannot be downloaded, or an installed font if Lato is not found. A warning is shown.
+- To read fonts from another folder, set `font-paths`. In a project with documents in subfolders, set `font-paths: fonts` in `_quarto.yml` to use the `fonts` folder of the project for all of them.
+- Use a list of fonts for text in several scripts, for example `font: ["Lato", "Noto Sans JP"]`. Each character uses the first font that has it.
+- A warning is shown for characters that are not in the fonts, since they are printed as boxes if no installed font has them.
+
+## Folded nametags
+
+Use `fold` to add a back side above the front side of each nametag. Cut along the dashed lines and fold along the dotted line.
+
+- `fold: mirrored` repeats the nametag upside down, so that it is readable from both sides after folding.
+- `fold: blank` leaves the back side empty, without text, logos or background.
+
+```yaml
+---
+info:
+  - line1: "Olivia Sterling"
+    line2: "Quantum Physicist"
+  - line1: "Marcus Finnegan"
+    line2: "Chief Technology Officer"
+logo-left: "assets/logo1.png"
+logo-right: "assets/logo2.png"
+fold: mirrored
+format: nbis-nametag-typst
+---
+```
+
+![](preview/preview-9.jpg){fig-alt="Two folded nametags, each with an upside down back side above the front side"}
+
+`nametag-height` is the height of the folded nametag, so each nametag uses twice the height on the paper.

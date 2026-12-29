@@ -1,0 +1,55 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - template.qmd
+    - CHANGELOG.md
+  resources:
+    - preview/*.pdf
+
+website:
+  title: quarto-typst-nametag
+  site-url: "https://royfrancis.github.io/quarto-typst-nametag/"
+  description: "A Quarto extension to create PDF nametags with Typst"
+  navbar:
+    logo:
+      light: nbis-scilifelab
+      dark: nbis-scilifelab-dark
+    right:
+      - href: index.qmd
+        text: Home
+        aria-label: Home
+      - text: Examples
+        aria-label: Examples
+        menu:
+          - href: template.pdf
+            text: Sample sheet
+          - href: preview/preview-1.pdf
+            text: Names and titles
+          - href: preview/preview-2.pdf
+            text: Logos
+          - href: preview/preview-6.pdf
+            text: Logos and flags
+          - href: preview/preview-3.pdf
+            text: Logos and background
+          - href: preview/preview-4.pdf
+            text: Flower background
+          - href: preview/preview-5.pdf
+            text: Dark background
+          - href: preview/preview-8.pdf
+            text: Settings for a single nametag
+          - href: preview/preview-7.pdf
+            text: Google font
+          - href: preview/preview-9.pdf
+            text: Folded nametags
+      - href: CHANGELOG.md
+        text: Versions
+        aria-label: Versions
+      - icon: github
+        aria-label: GitHub
+        href: https://github.com/royfrancis/quarto-typst-nametag
+  page-footer:
+    border: false
+    left: "{{< current_year >}} Roy Francis • [GPL-3.0 License](https://www.gnu.org/licenses/gpl-3.0.html)"
+    right: "Published with [Quarto](https://quarto.org/) {{< version >}}"

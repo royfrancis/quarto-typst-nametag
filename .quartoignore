@@ -6,9 +6,11 @@ docs
 README.md
 LICENSE
 preview/*
+preview.*
 index.pdf
 index.typ
-assets/bg.png
-assets/abstract.png
-assets/abstract-dark.png
-assets/ca.png
+_quarto.yml
+index.qmd
+CHANGELOG.md
+assets/logo-dark.png
+assets/logo.png
