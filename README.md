@@ -1,177 +1,61 @@
-# quarto-typst-nametag
+# quarto-typst-nametag <picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png"><img src="assets/logo.png" alt="NBIS and SciLifeLab" height="28" align="right"></picture>
 
-A quarto extension that uses typst to create nametags
+[![deploy](https://github.com/royfrancis/quarto-typst-nametag/actions/workflows/main.yml/badge.svg)](https://github.com/royfrancis/quarto-typst-nametag/actions/workflows/main.yml)
 
-<img src="preview.jpg" width="400px">
+A quarto extension that uses typst to create nametags. See the [documentation](https://royfrancis.github.io/quarto-typst-nametag/) for all details and examples.
+
+<img src="preview.webp" width="400px">
 
 ## Installation
 
-:warning: Requires quarto 1.4.
+:warning: Requires quarto 1.7 or later.
 
 ```
+# to install extension and sample template
 quarto use template royfrancis/quarto-typst-nametag
+
+# to install only the extension
+# quarto add royfrancis/quarto-typst-nametag
 ```
 
 ## Render
 
 ```
-quarto render index.qmd
+quarto render template.qmd
 ```
+
+`quarto use template` names the sample after the new folder, so use that name instead of `template.qmd`.
 
 ## Settings
 
-Change YAML metadata in `index.qmd` as needed. All of the settings specified below are optional.
+The content is set in the metadata of the sample. All settings are optional.
 
-- **info**: Up to five lines of information and an icon for line5. Key must be named line1, line2 etc. All lines are optional.
-  - **line1**: A string
-  - **line2**: A string
-  - **line3**: A string
-  - **line4**: A string
-  - **line5**: A string
-  - **icon**: A path to an image. This image is suffixed to content on line 5
-- **logo-left.path**/**logo-right.path**: Path to left or right logo
-- **logo-left-height**/**logo-right-height**: Height of left and right logos in mm
-- **font-size**: Base font size in pt. Line 1 is 1.2x and line3/line4 are 0.9x.
-- **leading**: Spacing between lines in em
-- **paper-height**: Height of paper in mm. Defaults to A4
-- **paper-width**: Width of paper in mm. Defaults to A4
-- **nametag-height**: Height of nametag in mm. Defaults to 55mm
-- **nametag-width**: Width of nametag in mm. Defaults to 90mm
-- **bg-image**: A background image for the nametag. Preferably use same dimensions as nametag for accurate alignment
-- **trim-color**: Color of dashed trim line in hexadecimal
-- **text-color**: Color of all text in hexadecimal
-- **text-pos-x**: Allows the whole text block to be moved left or right. Defaults to 0mm. Use negative values to move left.
-- **text-pos-y**: Allows the whole text block to be moved up or down. Defaults to 0mm. Use negative values to move up.
-- **inset**: Margin around content. ie; Distance around content from edges. Defaults to 0.3em
-- **icon-size**: Size of the icon image. Defaults to 4.5mm.
+| Setting | Content | Default |
+|---|---|---|
+| `info` | List of nametags, each with `line1` to `line5` and an `icon`. `text-color`, `bg-image`, `logo-left` and `logo-right` can also be set for a single nametag | |
+| `logo-left`, `logo-right` | Path to the logos | |
+| `logo-left-height`, `logo-right-height` | Height of the logos, at most half the nametag | `5.5mm` |
+| `bg-image` | Path to the background image of the nametags | |
+| `title` | Title of the PDF document. It is not shown on the nametags | |
+| `lang` | Language code of the text, for example `sv` or `en-GB` | `en` |
+| `font` | Name of a font from [Google Fonts](https://fonts.google.com) or an installed font, or a list of fonts | `"Lato"` |
+| `font-size` | Base font size. Line 1 is 1.2x and lines 3, 4 and 5 are 0.9x | `16pt` |
+| `leading` | Space between lines | `0.5em` |
+| `paper-width`, `paper-height` | Size of the paper | `210mm`, `297mm` (A4) |
+| `nametag-width`, `nametag-height` | Size of a nametag | `90mm`, `55mm` |
+| `trim-color` | Color of the dashed trim lines. Use `none` to hide them | `"#aeb6bf"` |
+| `text-color` | Color of all text | `"#2e4053"` |
+| `text-pos-x`, `text-pos-y` | Moves the text right and down, or left and up if negative | `0mm` |
+| `inset` | Distance between the content and the edges of the nametag | `0.3em` |
+| `icon-size` | Height of the icon | `4.5mm` |
+| `fold` | Adds a back side to each nametag, for folding: `mirrored` for the same content upside down, or `blank` | `none` |
 
-## Examples
-
-**Basic usage**
-
-```
----
-info:
-  - line1: "Olivia Sterling"
-    line2: "Quantum Physicist"
-  - line1: "Marcus Finnegan"
-    line2: "Chief Technology Officer"
-format: nametag-typst
----
-```
-
-![](preview/preview-1.jpg)
-
-**With logos**
-
-```
----
-info:
-  - line1: "Olivia Sterling"
-    line2: "Quantum Physicist"
-  - line1: "Marcus Finnegan"
-    line2: "Chief Technology Officer"
-logo-left:
-  path: "assets/logo1.png"
-logo-right:
-  path: "assets/logo2.png"
-format: nametag-typst
----
-```
-
-![](preview/preview-2.jpg)
-
-**With custom background image and fonts**
-
-```
----
-info:
-  - line1: "Olivia Sterling"
-    line2: "Quantum Physicist"
-    line3: "Quantum Research Institute"
-  - line1: "Marcus Finnegan"
-    line2: "Chief Technology Officer"
-logo-left:
-  path: "assets/logo1.png"
-logo-right:
-  path: "assets/logo2.png"
-bg-image:
-  path: assets/abstract.png
-format:
-  nametag-typst:
-    keep-typ: true
-    font-paths: fonts
----
-```
-
-![](preview/preview-3.jpg)
-
-```
----
-info:
-  - line1: "Olivia Sterling"
-    line2: "Manager"
-  - line1: "Marcus Finnegan"
-    line2: "Manager"
-bg-image:
-  path: assets/bg.png
-format:
-  nametag-typst:
-    keep-typ: true
-    font-paths: fonts
----
-```
-
-![](preview/preview-4.jpg)
-
-```
----
-info:
-  - line1: "Olivia Sterling"
-    line2: "Manager"
-  - line1: "Marcus Finnegan"
-    line2: "Manager"
-bg-image:
-  path: assets/abstract-dark.png
-text-color: "#d6dbdf"
-format:
-  nametag-typst:
-    keep-typ: true
-    font-paths: fonts
----
-```
-
-![](preview/preview-5.jpg)
-
-**Using line5 and icon**
-
-```
----
-info:
-  - line1: "Olivia Sterling"
-    line2: "Quantum Physicist"
-    line3: "Quantum Research Institute"
-    line4: "o.sterling@quantumri.edu"
-    line5: "United states"
-    icon: "assets/us.png"
-  - line1: "Marcus Finnegan"
-    line2: "Chief Technology Officer"
-    line3: ""
-    line5: "Canada"
-    icon: "assets/ca.png"
-logo-left:
-  path: "assets/logo1.png"
-logo-right:
-  path: "assets/logo2.png"
-format:
-  nametag-typst:
-    keep-typ: false
-    font-paths: fonts
----
-```
-
-![](preview/preview-6.jpg)
+- Sizes must include a unit, for example `5mm`, `16pt` or `0.5em`.
+- Colors must be quoted, for example `"#2e4053"`.
+- Text below the metadata is ignored.
+- Add `brand: false` if the project has a brand file (`_brand.yml`), to turn off all of its styles.
+- Fonts are read from the `fonts` folder next to the document and from the fonts installed on the system. Other fonts are downloaded from Google Fonts. If Lato is not found, an installed font is used.
 
 ---
 
-2025 • Roy Francis
+2027 • Roy Francis
