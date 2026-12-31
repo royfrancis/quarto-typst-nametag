@@ -2,7 +2,7 @@
 title: Versions
 ---
 
-## 0.0.7
+## v0.0.7
 
 - 2026-12-29
 - Requires Quarto 1.7 or later
